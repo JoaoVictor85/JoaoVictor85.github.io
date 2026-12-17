@@ -1,0 +1,961 @@
+/* =========================================================================
+   CSS EXCLUSIVO DE PROJETOS & DOCUMENTAÇÃO DEVOPS (v1.1.4)
+   Reset global, variáveis de tema, fundo e efeito scanline
+   ========================================================================= */
+
+/* Reset universal de margens, preenchimento, box-model e tipografia padrão */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Tokens de cor e superfície do tema DevOps/Terminal */
+:root {
+    --bg-dark: #0B0E14;         /* Fundo escuro principal do console */
+    --pane-bg: #0F1622;         /* Fundo de cards, barras e painéis */
+    --accent-glow: #00A896;     /* Verde-petróleo de destaque secundário */
+    --accent-bright: #00FF7F;   /* Verde-cibernético para estados ativos e foco */
+    --term-amber: #EEDD82;      /* Destaque âmbar para comandos e status */
+    --border-dim: #1D293B;      /* Bordas sutis de divisão estrutural */
+    --text-primary: #FFFFFF;    /* Cor principal de títulos e destaques */
+    --text-muted: #94A3B8;      /* Cor secundária para textos descritivos */
+    --terminal-head: #1A2433;   /* Cabeçalho de janelas em estilo terminal */
+}
+
+/* Fundo da página com sobreposição escura e imagem fixa de arquitetura */
+body {
+    background-color: var(--bg-dark);
+    background-image: 
+        linear-gradient(rgba(11, 14, 20, 0.95), rgba(11, 14, 20, 0.95)), 
+        url('../img/arquitetura.png'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-muted);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    padding-bottom: 60px;
+}
+
+/* Camada decorativa de scanline sem interceptar cliques */
+.scanline {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0.12;
+}
+
+/* =========================================================================
+   BARRA SUPERIOR, CONTAINER E CABEÇALHO DA PÁGINA
+   ========================================================================= */
+
+/* Faixa superior com botão de retorno ao console principal */
+.top-bar {
+    background-color: var(--pane-bg);
+    border-bottom: 1px solid var(--border-dim);
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+}
+
+/* Botão de retorno em estilo comando de terminal */
+.btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--term-amber);
+    text-decoration: none;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px dashed rgba(238, 221, 130, 0.3);
+    padding: 8px 14px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    background-color: rgba(15, 22, 34, 0.6);
+}
+
+/* Feedback visual no hover do botão voltar */
+.btn-voltar:hover {
+    color: var(--accent-bright);
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 10px rgba(0, 255, 127, 0.15);
+    transform: translateX(-3px);
+}
+
+/* Container central da página de projetos */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Cabeçalho principal da listagem de projetos */
+.page-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+/* Badge superior simulando comando git */
+.badge-git {
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    color: var(--term-amber);
+    border: 1px solid rgba(238, 221, 130, 0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 15px;
+    text-transform: lowercase;
+}
+
+/* Título principal da página de projetos */
+.page-header h1 {
+    font-size: 34px;
+    color: var(--text-primary);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+}
+
+/* Descrição introdutória abaixo do título */
+.role-desc {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 25px;
+}
+
+/* =========================================================================
+   BARRA DE PESQUISA EM ESTILO TERMINAL
+   ========================================================================= */
+
+/* Moldura externa da barra de pesquisa */
+.search-wrapper {
+    margin: 30px auto 0;
+    max-width: 620px;
+    background-color: var(--pane-bg);
+    border: 1px solid var(--border-dim);
+    border-radius: 6px;
+    padding: 6px 16px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Linha horizontal interna com ícone e campo de busca */
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Ícone da barra de pesquisa */
+.search-icon-anim {
+    font-size: 20px;
+    color: var(--accent-glow);
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Área flexível do input e cursor do console */
+.input-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+/* Campo de texto para filtrar os projetos */
+.search-bar input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 10px 0;
+    color: var(--text-primary);
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    outline: none;
+}
+
+/* Cursor piscante exibido quando o campo não está focado */
+.terminal-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background-color: var(--accent-bright);
+    margin-left: 2px;
+    animation: cursorBlink 1s step-end infinite;
+}
+
+/* Animação de piscar do cursor */
+@keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Rodapé inferior da barra com status da busca */
+.search-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(29, 41, 59, 0.5);
+    margin-top: 6px;
+    padding-top: 6px;
+}
+
+/* Indicador luminoso de status da pesquisa */
+.status-indicator-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent-bright);
+    box-shadow: 0 0 5px var(--accent-bright);
+    animation: indicatorPulse 2.5s infinite ease-in-out;
+}
+
+/* Animação de pulsação do ponto de status */
+@keyframes indicatorPulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.3); opacity: 1; }
+}
+
+/* Texto de status da pesquisa */
+.status-msg {
+    opacity: 0.8;
+}
+
+/* Destaque da barra quando o campo de busca recebe foco */
+.foco-busca {
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 20px rgba(0, 255, 127, 0.2), inset 0 0 4px rgba(0, 255, 127, 0.1);
+    transform: scale(1.02);
+}
+
+/* Rotação do ícone enquanto a busca está em foco */
+.foco-busca .search-icon-anim {
+    color: var(--accent-bright);
+    animation: gearRotate 1.5s linear infinite;
+}
+
+/* Animação de giro contínuo do ícone de busca */
+@keyframes gearRotate {
+    100% { transform: rotate(360deg); }
+}
+
+/* =========================================================================
+   CARROSSEL DE PROJETOS E PAGINAÇÃO
+   ========================================================================= */
+
+/* Container flexível do carrossel com setas laterais */
+.carousel-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 20px auto;
+    position: relative;
+    max-width: 860px;
+}
+
+/* Área de exibição do slide ativo com altura mínima estável */
+.carousel-view {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    min-height: 380px; 
+}
+
+/* Grid de coluna única que empilha os cards na mesma área */
+.cases-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+}
+
+/* Card de projeto (oculto até receber a classe .active) */
+.case-card {
+    grid-area: 1 / 1 / 2 / 2; 
+    background-color: var(--pane-bg);
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    padding: 26px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.96) translateX(30px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Exibe e habilita interação no card atualmente selecionado */
+.case-card.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1) translateX(0);
+    z-index: 5;
+}
+
+/* Cantoneira decorativa no canto superior esquerdo do card */
+.card-edge {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 6px;
+    height: 6px;
+    border-top: 2px solid var(--accent-glow);
+    border-left: 2px solid var(--accent-glow);
+}
+
+/* Borda e sombra ao passar o mouse sobre o card */
+.case-card:hover {
+    border-color: var(--accent-glow);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* Iluminação da cantoneira no hover do card */
+.case-card:hover .card-edge {
+    border-color: var(--accent-bright);
+}
+
+/* Botões laterais de navegação do carrossel */
+.carousel-nav {
+    background: rgba(26, 36, 51, 0.5);
+    border: 1px solid var(--border-dim);
+    color: var(--accent-glow);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    z-index: 10;
+    outline: none;
+}
+
+/* Efeito hover das setas do carrossel */
+.carousel-nav:hover {
+    background-color: var(--pane-bg);
+    color: var(--accent-bright);
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 10px rgba(0, 255, 127, 0.15);
+    transform: scale(1.08);
+}
+
+/* Faixa de botões numéricos de paginação abaixo do carrossel */
+.carousel-bullets {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+/* Botão numerado de seleção de slide */
+.bullet {
+    background-color: rgba(26, 36, 51, 0.5);
+    border: 1px solid var(--border-dim);
+    color: var(--text-muted);
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* Destaque do botão correspondente ao slide ativo */
+.bullet.active {
+    background-color: rgba(0, 168, 150, 0.1);
+    color: var(--accent-bright);
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 8px rgba(0, 255, 127, 0.1);
+    font-weight: 600;
+    transform: translateY(-1px);
+}
+
+/* =========================================================================
+   INDICADOR DE COMPLEXIDADE E CONTEÚDO DO CARD
+   ========================================================================= */
+
+/* Container alinhado do rótulo de nível e da barra segmentada */
+.diff-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px; 
+}
+
+/* Rótulo textual do nível de complexidade */
+.diff-text {
+    font-family: 'Fira Code', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    min-width: 110px;
+    display: inline-block;
+}
+
+/* Barra segmentada de complexidade */
+.diff-meter {
+    position: relative;
+    display: flex;
+    width: 120px;
+    height: 18px; 
+    border: 1.5px solid var(--border-dim); 
+    border-radius: 4px;
+    background-color: rgba(11, 14, 20, 0.6); 
+    flex-shrink: 0;
+}
+
+/* Cada bloco interno da barra de complexidade */
+.diff-segment {
+    flex: 1;
+    border-right: 1.5px solid var(--border-dim); 
+    z-index: 2;
+}
+
+/* Remove a divisória direita no último segmento */
+.diff-segment:last-child {
+    border-right: none;
+}
+
+/* Cores preenchidas para nível Intermediário */
+.diff-meter.medium .diff-segment:nth-child(1) { background-color: var(--accent-glow); }
+.diff-meter.medium .diff-segment:nth-child(2) { background-color: var(--term-amber); }
+
+/* Cores preenchidas para nível Avançado */
+.diff-meter.hard .diff-segment:nth-child(1) { background-color: var(--accent-glow); }
+.diff-meter.hard .diff-segment:nth-child(2) { background-color: var(--term-amber); }
+.diff-meter.hard .diff-segment:nth-child(3) { background-color: #FF5F56; } 
+
+/* Cores preenchidas para nível Especialista */
+.diff-meter.expert .diff-segment:nth-child(1) { background-color: var(--accent-glow); }
+.diff-meter.expert .diff-segment:nth-child(2) { background-color: var(--term-amber); }
+.diff-meter.expert .diff-segment:nth-child(3) { background-color: #FF5F56; }
+.diff-meter.expert .diff-segment:nth-child(4) { background-color: #BA55D3; } 
+
+/* Ícone indicador em formato de gota abaixo da barra */
+.diff-pointer {
+    position: absolute;
+    bottom: -18px; 
+    font-size: 22px;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+/* Posição horizontal e cor da gota conforme o nível */
+.diff-meter.medium .diff-pointer { left: calc(37.5% - 11px); color: var(--term-amber); }
+.diff-meter.hard .diff-pointer { left: calc(62.5% - 11px); color: #FF5F56; }
+.diff-meter.expert .diff-pointer { left: calc(87.5% - 11px); color: #BA55D3; }
+
+/* Título do projeto no card */
+.case-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+/* Descrição resumida do projeto no card */
+.case-desc {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    flex-grow: 1;
+    text-align: justify;
+}
+
+/* Botão de ação na base do card */
+.read-more {
+    margin-top: auto; 
+    padding: 10px 18px;
+    font-family: 'Fira Code', monospace;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text-primary); 
+    background-color: var(--pane-bg);
+    border: 1px solid var(--border-dim);
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease; 
+    width: fit-content; 
+}
+
+/* Realce do botão ao passar o mouse sobre o card */
+.case-card:hover .read-more {           
+    background-color: rgba(0, 168, 150, 0.1);
+    color: var(--accent-bright);
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 10px rgba(0, 255, 127, 0.15);
+}
+
+/* =========================================================================
+   VISUALIZAÇÃO DETALHADA DO PROJETO (SPA)
+   ========================================================================= */
+
+/* Botão para voltar da visualização detalhada para a lista de projetos */
+.btn-voltar-lista {
+    background: var(--pane-bg);
+    border: 1px dashed var(--border-dim);
+    color: var(--term-amber);
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 35px;
+    transition: all 0.3s ease;
+}
+
+/* Hover do botão de retorno à lista */
+.btn-voltar-lista:hover {
+    background: rgba(0, 255, 127, 0.05);
+    border-color: var(--accent-bright);
+    color: var(--accent-bright);
+}
+
+/* Título principal dentro do artigo expandido */
+.case-content h1 {
+    font-size: 30px;
+    color: var(--text-primary);
+    border-bottom: 1.5px solid var(--border-dim);
+    padding-bottom: 18px;
+    margin-bottom: 30px;
+    line-height: 1.35;
+}
+
+/* Painel principal do artigo de projeto */
+.case-content {
+    background-color: var(--pane-bg);
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    padding: 45px;
+    position: relative;
+}
+
+/* Blocos de seção dentro da documentação do projeto */
+.case-section {
+    margin-bottom: 40px;
+    background-color: rgba(11, 14, 20, 0.7); 
+    padding: 30px;
+    border-radius: 6px;
+    border-left: 4px solid var(--accent-glow);
+}
+
+/* Subtítulos de seção */
+.case-section h2 {
+    color: var(--accent-glow);
+    font-family: 'Fira Code', monospace;
+    font-size: 17px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+/* Parágrafos das seções */
+.case-section p {
+    font-size: 15px;
+    color: var(--text-muted);
+    text-align: justify;
+}
+
+/* Listas dentro das seções */
+.case-section ul {
+    list-style-type: square;
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+/* Itens das listas */
+.case-section li {
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: var(--text-muted);
+    text-align: justify;
+}
+
+/* Destaque para termos em negrito */
+.case-section strong {
+    color: var(--text-primary);
+}
+
+/* =========================================================================
+   METADADOS, ATALHOS DE REPOSITÓRIO E ÍCONES DE STACK
+   ========================================================================= */
+
+/* Grade de ficha técnica do projeto */
+.project-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+    background: rgba(15, 22, 34, 0.6);
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px solid var(--border-dim);
+}
+
+/* Item individual da ficha técnica */
+.meta-item {
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    border-left: 3px solid var(--accent-glow);
+    padding-left: 12px;
+}
+
+/* Rótulo superior de cada campo da ficha técnica */
+.meta-label {
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+/* Valor descritivo de cada campo da ficha técnica */
+.meta-value {
+    color: var(--text-primary);
+    font-family: 'Roboto', sans-serif;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Caixa tracejada de atalhos rápidos para GitHub e Wiki */
+.repo-shortcuts-wrapper {
+    background: rgba(0, 168, 150, 0.03);
+    border: 1px dashed var(--accent-glow);
+    border-radius: 8px;
+    padding: 25px;
+    margin: 30px 0 40px;
+    position: relative;
+}
+
+/* Rótulo superior simulando script na borda dos atalhos */
+.repo-shortcuts-wrapper::before {
+    content: "quick_access_shortcuts.sh";
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    background-color: var(--bg-dark);
+    padding: 2px 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: 10px;
+    color: var(--term-amber);
+    border: 1px dashed var(--border-dim);
+    border-radius: 4px;
+}
+
+/* Grade de botões de atalho do repositório */
+.repo-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+/* Botão secundário de atalho rápido */
+.shortcut-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(11, 14, 20, 0.6);
+    border: 1px solid var(--border-dim);
+    color: var(--text-primary);
+    padding: 12px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ícone dentro dos botões de atalho */
+.shortcut-btn ion-icon {
+    font-size: 18px;
+    color: var(--accent-glow);
+}
+
+/* Hover dos botões secundários de atalho */
+.shortcut-btn:hover {
+    border-color: var(--accent-bright);
+    color: var(--accent-bright);
+    box-shadow: 0 0 12px rgba(0, 255, 127, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Botão principal de destaque nos atalhos (ex.: Wiki Completa) */
+.shortcut-btn.primary {
+    background: var(--accent-glow);
+    color: var(--bg-dark);
+    border-color: var(--accent-glow);
+}
+
+/* Cor do ícone no botão principal de atalho */
+.shortcut-btn.primary ion-icon {
+    color: var(--bg-dark);
+}
+
+/* Hover do botão principal de atalho */
+.shortcut-btn.primary:hover {
+    background: var(--accent-bright);
+    border-color: var(--accent-bright);
+    color: var(--bg-dark);
+    box-shadow: 0 0 15px rgba(0, 255, 127, 0.2);
+}
+
+/* Container dos ícones de tecnologias utilizadas */
+.tech-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 20px;
+}
+
+/* Tamanho e transição dos ícones de stack */
+.tech-icons i {
+    font-size: 42px; 
+    transition: transform 0.3s ease;
+}
+
+/* Escala suave ao passar o mouse sobre os ícones de stack */
+.tech-icons i:hover {
+    transform: scale(1.12);
+}
+
+/* =========================================================================
+   APRESENTAÇÃO EXECUTIVA (CABEÇALHO, CAPA E RESUMO EXECUTIVO)
+   ========================================================================= */
+
+/* Cabeçalho editorial do projeto dentro da SPA */
+.project-hero-header {
+    margin-bottom: 28px;
+    border-bottom: 1.5px solid var(--border-dim);
+    padding-bottom: 22px;
+}
+
+/* Remove borda duplicada do h1 quando dentro do hero header */
+.project-hero-header h1 {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 10px;
+}
+
+/* Selo de contexto do ambiente de estudo/sandbox */
+.project-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    color: var(--term-amber);
+    background: rgba(238, 221, 130, 0.06);
+    border: 1px dashed rgba(238, 221, 130, 0.3);
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+
+/* Ponto indicador no selo de status */
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--term-amber);
+    box-shadow: 0 0 6px var(--term-amber);
+}
+
+/* Subtítulo de valor do projeto */
+.project-subtitle {
+    font-size: 16.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    font-weight: 400;
+}
+
+/* Moldura em estilo janela de terminal para a imagem de capa/fluxograma */
+.project-cover-banner {
+    margin: 0 0 30px 0;
+    background: #090C11;
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Barra superior da janela de capa */
+.terminal-window-bar {
+    background-color: var(--terminal-head);
+    border-bottom: 1px solid var(--border-dim);
+    padding: 9px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Bolinhas decorativas de janela no topo da capa */
+.win-dots {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #ff5f56;
+    border-radius: 50%;
+    box-shadow: 16px 0 #febc2e, 32px 0 #27c93f;
+    margin-right: 34px;
+}
+
+/* Título exibido na barra superior da janela de capa */
+.win-title {
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Imagem principal exibindo o diagrama completo sobre fundo branco */
+.cover-img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    background-color: #FFFFFF;
+    display: block;
+    border-bottom: 1px solid var(--border-dim);
+}
+
+/* Legenda técnica exibida abaixo da imagem de capa */
+.cover-caption {
+    padding: 12px 18px;
+    font-family: 'Fira Code', monospace;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 22, 34, 0.7);
+}
+
+/* Ícone da legenda da capa */
+.cover-caption ion-icon {
+    font-size: 18px;
+    color: var(--accent-bright);
+    flex-shrink: 0;
+}
+
+/* Grade de duas colunas para o Resumo Executivo (Desafio e Resultado Principal) */
+.executive-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+/* Cartões internos do resumo executivo */
+.executive-summary-grid .exec-card {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Alinhamento de ícone e título nos cartões do resumo executivo */
+.exec-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Tamanho do ícone nos títulos do resumo executivo */
+.exec-card h2 ion-icon {
+    font-size: 20px;
+}
+
+/* Destaque visual para o card de Resultado Principal */
+.exec-card.highlight-result {
+    border-left-color: var(--accent-bright);
+    background: linear-gradient(145deg, rgba(0, 255, 127, 0.04), rgba(11, 14, 20, 0.8));
+}
+
+/* Cor do título no card de Resultado Principal */
+.exec-card.highlight-result h2 {
+    color: var(--accent-bright);
+}
+
+/* Link em linha apontando para a Wiki externa */
+.inline-wiki-link {
+    color: var(--accent-bright);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent-bright);
+    font-family: 'Fira Code', monospace;
+    font-size: 13.5px;
+}
+
+/* Leve transparência no hover do link para a Wiki */
+.inline-wiki-link:hover {
+    opacity: 0.85;
+}
+
+/* =========================================================================
+   RESPONSIVIDADE (MOBILE)
+   ========================================================================= */
+
+/* Ajustes para telas até 768px em listas, grids, carrossel e artigos */
+@media (max-width: 768px) {
+    .container {
+        margin: 20px auto;
+    }
+    .page-header h1 {
+        font-size: 28px;
+    }
+    .search-wrapper {
+        padding: 4px 12px;
+    }
+    .carousel-container {
+        gap: 10px;
+    }
+    .carousel-nav {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+    .carousel-view {
+        min-height: 420px; 
+    }
+    .case-content {
+        padding: 24px;
+    }
+    .case-section {
+        padding: 20px;
+    }
+    .repo-shortcuts {
+        grid-template-columns: 1fr;
+    }
+    .project-meta-grid,
+    .executive-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Metadados básicos e configuração de responsividade -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos & Documentações - João Victor Santos</title>
+    
+    <!-- Tipografia: Fira Code (estilo console) e Roboto (texto corrido) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Ícones de tecnologias e provedores de nuvem (DevIcons) -->
+    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    
+    <!-- Biblioteca de ícones UI (IonIcons) -->
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+    
+    <!-- Favicon da aba do navegador -->
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
+    <!-- Folha de estilos dedicada à página de projetos e documentação (v1.1.4) -->
+    <link rel="stylesheet" href="css/projetos.css">
+</head>
+<body>
+
+    <!-- Camada visual de scanline sobre o fundo -->
+    <div class="scanline"></div>
+
+    <!-- Barra superior com retorno ao console principal -->
+    <div class="top-bar">
+        <a href="index.html" class="btn-voltar">
+            <ion-icon name="arrow-back-outline"></ion-icon> 
+            <span>voltar_para_console.sh</span>
+        </a>
+    </div>
+
+    <!-- Container central da aplicação -->
+    <div class="container">
+        
+        <!-- =========================================================
+             VISTA PRINCIPAL: CABEÇALHO, BUSCA E CARROSSEL DE PROJETOS
+        ========================================================== -->
+        <div id="cases-list-view">
+            <!-- Cabeçalho da seção e barra de pesquisa -->
+            <header class="page-header">
+                <div class="badge-git">git log --oneline // projetos</div>
+                <h1>Documentações & Projetos Práticos</h1>
+                <p class="role-desc">Análises aprofundadas, arquiteturas, evidências de execução e manuais de implementação de infraestruturas de missão crítica.</p>
+                
+                <!-- Barra de pesquisa em estilo console com indicador de status -->
+                <div class="search-wrapper" id="searchWrapper">
+                    <div class="search-bar">
+                        <ion-icon name="terminal-outline" class="search-icon-anim" id="searchIcon"></ion-icon>
+                        <div class="input-container">
+                            <input type="text" id="searchInput" onkeyup="filtrarCases()" placeholder="pesquisar_projetos... (Ex: Scheduler, FinOps, Terraform)" onfocus="ativarBusca()" onblur="desativarBusca()">
+                            <span class="terminal-cursor" id="terminalCursor"></span>
+                        </div>
+                    </div>
+                    <div class="search-status-bar">
+                        <span class="status-indicator-dot"></span>
+                        <span class="status-msg" id="statusMsg">Pronto para carregar</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Carrossel de cards de projetos -->
+            <div class="carousel-container">
+                <!-- Botão para navegar ao projeto anterior -->
+                <button class="carousel-nav btn-prev" onclick="mudarSlide(-1)" title="Projeto Anterior">
+                    <ion-icon name="chevron-back-outline"></ion-icon>
+                </button>
+
+                <!-- Área de exibição dos cards no carrossel -->
+                <div class="carousel-view">
+                    <div class="cases-grid" id="casesGrid">
+                        
+                        <!-- CARD: AWS Instance Scheduler (Projeto ativo) -->
+                        <div class="case-card active" data-index="0" onclick="abrirCase('projeto-scheduler')">
+                            <div class="card-edge"></div>
+                            <div class="diff-wrapper">
+                                <span class="diff-text">INTERMEDIÁRIO</span>
+                                <div class="diff-meter medium" title="Complexidade: Média">
+                                    <div class="diff-segment"></div>
+                                    <div class="diff-segment"></div>
+                                    <div class="diff-segment"></div>
+                                    <div class="diff-segment"></div>
+                                    <ion-icon name="water" class="diff-pointer"></ion-icon>
+                                </div>
+                            </div>
+                            <h3 class="case-title">AWS Instance Scheduler — Automação FinOps e Engenharia Reversa em 16 Etapas Manuais</h3>
+                            <p class="case-desc">Implantação manual completa da solução oficial AWS (SO0030 v3.2.15) via Console e CloudShell para domínio profundo de dependências IAM, KMS, EventBridge, DynamoDB e Lambda.</p>
+                            <span class="read-more">Ver Apresentação Executiva <ion-icon name="arrow-forward-outline"></ion-icon></span>
+                        </div>
+
+                        <!-- CARD: Amazon MWAA (Comentado temporariamente para ocultação na lista)
+                        <div class="case-card" data-index="1" onclick="abrirCase('projeto-mwaa-exemplo')">
+                            <div class="card-edge"></div>
+                            <div class="diff-wrapper">
+                                <span class="diff-text">INTERMEDIÁRIO</span>
+                                <div class="diff-meter medium" title="Complexidade: Média">
+                                    <div class="diff-segment"></div>
+                                    <div class="diff-segment"></div>
+                                    <div class="diff-segment"></div>
+                                    <div class="diff-segment"></div>
+                                    <ion-icon name="water" class="diff-pointer"></ion-icon>
+                                </div>
+                            </div>
+                            <h3 class="case-title">Provisionamento de Ambiente de Orquestração com Amazon MWAA (Airflow)</h3>
+                            <p class="case-desc">Pipeline de dados escalável e infraestrutura como código (IaC) via Terraform para fluxos de processamento em lote gerenciados com DAGs no Apache Airflow.</p>
+                            <span class="read-more">Ver Documentação & Arquitetura <ion-icon name="arrow-forward-outline"></ion-icon></span>
+                        </div>
+                        -->
+                    </div>
+                </div>
+
+                <!-- Botão para navegar ao próximo projeto -->
+                <button class="carousel-nav btn-next" onclick="mudarSlide(1)" title="Próximo Projeto">
+                    <ion-icon name="chevron-forward-outline"></ion-icon>
+                </button>
+            </div>
+
+            <!-- Paginação numérica gerada dinamicamente via JavaScript -->
+            <div class="carousel-bullets" id="carouselBullets"></div>
+        </div>
+
+        <!-- =========================================================
+             VISTA DETALHADA DOS PROJETOS (SPA Oculta por Padrão)
+        ========================================================== -->
+
+        <!-- Documentação detalhada: AWS Instance Scheduler -->
+        <article id="projeto-scheduler" class="case-content" style="display: none;">
+            <!-- Botão para voltar à lista de projetos -->
+            <button class="btn-voltar-lista" onclick="voltarParaLista()">
+                <ion-icon name="list-outline"></ion-icon> Voltar para a lista de Projetos
+            </button>
+            
+            <!-- 1. Identificação: título, status do ambiente e subtítulo -->
+            <header class="project-hero-header">
+                <div class="project-status-badge">
+                    <span class="pulse-dot"></span> Ambiente Sandbox (Estudo Concluído &bull; Infraestrutura Descomissionada)
+                </div>
+                <h1>AWS Instance Scheduler on AWS (SO0030)</h1>
+                <p class="project-subtitle">Automação FinOps event-driven para controle de custos em EC2, RDS e ASG — construída passo a passo de forma 100% manual para domínio profundo de arquitetura e dependências AWS.</p>
+            </header>
+
+            <!-- 2. Capa em moldura de janela de terminal com fluxograma da arquitetura -->
+            <figure class="project-cover-banner">
+                <div class="terminal-window-bar">
+                    <span class="win-dots"></span>
+                    <span class="win-title">arquitetura // aws-instance-scheduler</span>
+                </div>
+                <img src="img/fluxo.png" alt="Visão Operacional e Arquitetura do AWS Instance Scheduler" class="cover-img">
+                <figcaption class="cover-caption">
+                    <ion-icon name="analytics-outline"></ion-icon>
+                    <span>Validação end-to-end em região <code>us-east-1</code>: orquestração serverless operando com criptografia KMS, 4 tabelas DynamoDB e 12 funções Lambda (Python 3.12 / x86_64).</span>
+                </figcaption>
+            </figure>
+
+            <!-- 3. Ficha técnica rápida do projeto -->
+            <div class="project-meta-grid">
+                <div class="meta-item">
+                    <span class="meta-label">Papel & Responsabilidades</span>
+                    <span class="meta-value">Análise do Template Oficial (8.067 linhas), Provisionamento Manual (16 Etapas), Troubleshooting IAM/Runtime, Validação End-to-End e Documentação</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Contexto & Ciclo de Vida</span>
+                    <span class="meta-value">Laboratório Prático em Conta de Estudos AWS (2026) &mdash; <em> provisionado para absorção técnica e destruído após coleta de evidências</em></span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Abordagem de Execução</span>
+                    <span class="meta-value">100% Manual (AWS Console + AWS CloudShell / CLI v2) visando memorização das engrenagens internas sem abstração de IaC</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Serviços & Tecnologias</span>
+                    <span class="meta-value">Lambda (Python 3.12), EventBridge, DynamoDB, IAM &amp; STS, KMS, SNS, SQS (DLQ), Step Functions, SSM e CloudWatch</span>
+                </div>
+            </div>
+
+            <!-- 4. Atalhos rápidos para Wiki, repositório, evidências e guia -->
+            <section class="repo-shortcuts-wrapper">
+                <h2 style="font-family: 'Fira Code', monospace; font-size: 14px; color: var(--accent-glow, #00A896); margin-bottom: 8px;">Documentação Completa & Artefatos no GitHub</h2>
+                <p style="font-size: 13.5px; margin-bottom: 18px;">Esta página apresenta o resumo executivo do projeto. Para explorar a anatomia de cada serviço, schemas das tabelas, políticas IAM e o diário de troubleshooting, acesse a Wiki oficial:</p>
+                <div class="repo-shortcuts">
+                    <a href="https://github.com/JoaoVictor85/aws-instance-scheduler-study/wiki" target="_blank" class="shortcut-btn primary">
+                        <ion-icon name="library-outline"></ion-icon>
+                        <span>Acessar Wiki Completa</span>
+                    </a>
+                    <a href="https://github.com/JoaoVictor85/aws-instance-scheduler-study" target="_blank" class="shortcut-btn">
+                        <ion-icon name="logo-github"></ion-icon>
+                        <span>Repositório Principal</span>
+                    </a>
+                    <a href="https://github.com/JoaoVictor85/aws-instance-scheduler-study/tree/main/evidencias" target="_blank" class="shortcut-btn">
+                        <ion-icon name="images-outline"></ion-icon>
+                        <span>Evidências ( Etapas 01 a 16 )</span>
+                    </a>
+                    <a href="https://github.com/JoaoVictor85/aws-instance-scheduler-study/blob/main/docs/GUIA_EXECUCAO_MANUAL.md" target="_blank" class="shortcut-btn">
+                        <ion-icon name="terminal-outline"></ion-icon>
+                        <span>Guia de Execução Manual</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 5. Resumo executivo lado a lado: Desafio e Resultado Principal -->
+            <div class="executive-summary-grid">
+                <section class="case-section exec-card">
+                    <h2><ion-icon name="alert-circle-outline"></ion-icon> O Desafio</h2>
+                    <p>Em qualquer ambiente, manter máquinas como instâncias EC2, bancos RDS e Auto Scaling Groups ligados 24/7 gera custos desnecessários em infras que possuem horários específicos de uso. Embora a solução oficial <strong>Instance Scheduler on AWS (SO0030, v3.2.15)</strong> resolva esse cenário, implantá-la automaticamente via CloudFormation ou CDK abstrai a ordem de dependência entre os recursos, a construção das cadeias de confiança no IAM e mascara falhas reais sob rollbacks automáticos. O desafio deste projeto foi utilizar o template CloudFormation oficial apenas como gabarito técnico e recriar a arquitetura manualmente em <strong>16 etapas</strong> via Console AWS e CloudShell (em modo <em>single-account</em>, com Hub e Spoke na mesma conta), validando na prática o papel, as permissões e a integração de cada componente.</p>
+                </section>
+
+                <section class="case-section exec-card highlight-result">
+                    <h2><ion-icon name="trending-up-outline"></ion-icon> O Resultado Principal</h2>
+                    <p>Arquitetura serverless validada de ponta a ponta em <code>us-east-1</code> com instância EC2 de teste (<code>t3.micro</code>), comprovando o registro automático por eventos de tag, a transição de estado (<code>stopped</code>/<code>running</code>) em ciclos de 5 minutos e a observabilidade via CloudWatch Dashboard (4 widgets), alertas SNS e <strong>3 queries salvas no Logs Insights</strong>. A construção manual consolidou um acervo rastreável com <strong>16 diretórios de evidências</strong> e o diagnóstico documentado de <strong>6 erros reais de implementação</strong> (incluindo compatibilidade binária <code>x86_64</code>, formato clássico de Event Bus e ajustes finos em Trust Policies e IAM). Na análise de FinOps documentada no estudo, manter o scheduler nessa configuração tem custo estimado em <strong>~US$ 5,65/mês</strong>, permitindo projetar reduções de ~67% nas horas cobradas em expediente comercial (ROI estimado em ~18x em um cenário simulado com 5 instâncias <code>t3.medium</code> On-Demand) a ~88% em janelas restritas de QA.</p>
+                </section>
+            </div>
+
+            <!-- 6. Pilares técnicos consolidados durante a execução manual -->
+            <section class="case-section">
+                <h2>Pilares Técnicos Consolidados na Prática</h2>
+                <p style="margin-bottom: 15px;">Ao optar deliberadamente pela construção manual antes da automação via IaC, o projeto consolidou competências críticas de operação e diagnóstico em nuvem (detalhadas na <a href="https://github.com/JoaoVictor85/aws-instance-scheduler-study/wiki" target="_blank" class="inline-wiki-link">Wiki do Repositório</a>):</p>
+                <ul>
+                    <li><strong>Ordem Estrita de Dependências e Segurança desde a Base:</strong> Provisionamento encadeado iniciando por uma chave simétrica gerenciada pelo cliente no <strong>AWS KMS</strong> para criptografar em repouso as 4 tabelas <strong>DynamoDB</strong> (com PITR), os 2 grupos do <strong>CloudWatch Logs</strong>, o tópico <strong>SNS</strong> (com bloqueio de tráfego sem SSL) e as filas <strong>SQS + DLQs</strong>.</li>
+                    <li><strong>Mínimo Privilégio e Cadeia de Confiança IAM/STS:</strong> Configuração manual de <strong>13 IAM Roles</strong> independentes, incluindo o relacionamento <code>sts:AssumeRole</code> da <code>default-Scheduler-Role</code> (que viabiliza a atuação em EC2, RDS e ASG e prepara o terreno para escala Multi-Account com AWS Organizations).</li>
+                    <li><strong>Troubleshooting Real sem "Caixa-Preta":</strong> Diagnóstico e correção direta via AWS CLI no CloudShell de falhas reais de compatibilidade binária (migração de runtime <code>arm64</code> para <code>x86_64</code> exigida pelo <code>pydantic_core</code>), incompatibilidade entre buses EventBridge v2 e formato clássico, e ajustes finos em Trust Policies (<code>events.amazonaws.com</code>) e permissões granulares no DynamoDB.</li>
+                </ul>
+            </section>
+
+            <!-- 7. Ecossistema e ferramentas utilizadas -->
+            <section class="case-section tech-stack">
+                <h2>Ecossistema & Ferramentas Utilizadas</h2>
+                <div class="tech-icons">
+                    <i class="devicon-amazonwebservices-plain-wordmark colored" title="AWS (Lambda, EventBridge, DynamoDB, KMS, IAM, SNS, SQS, Step Functions, CloudWatch)"></i>
+                    <i class="devicon-python-plain colored" title="Runtime Python 3.12 (Lambda Handlers)"></i>
+                    <i class="devicon-bash-plain colored" title="AWS CloudShell & AWS CLI v2"></i>
+                    <i class="devicon-git-plain colored" title="Git & Documentação Estruturada"></i>
+                </div>
+            </section>
+        </article>
+
+        <!-- Documentação detalhada: Projeto exemplo Amazon MWAA -->
+        <article id="projeto-mwaa-exemplo" class="case-content" style="display: none;">
+            <!-- Botão para voltar à lista de projetos -->
+            <button class="btn-voltar-lista" onclick="voltarParaLista()">
+                <ion-icon name="list-outline"></ion-icon> Voltar para a lista de Projetos
+            </button>
+            <h1>Provisionamento de Ambiente de Orquestração com Amazon MWAA (Airflow)</h1>
+            
+            <!-- Metadados resumidos do estudo de caso MWAA -->
+            <div class="project-meta-grid">
+                <div class="meta-item">
+                    <span class="meta-label">Estágio</span>
+                    <span class="meta-value">POC (Estudo de Caso)</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Foco de Engenharia</span>
+                    <span class="meta-value">Data Infrastructure</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Provisionamento</span>
+                    <span class="meta-value">Terraform (IaC)</span>
+                </div>
+            </div>
+
+            <!-- Atalho direto para o repositório do MWAA -->
+            <section class="repo-shortcuts-wrapper">
+                <h2 style="font-family: 'Fira Code', monospace; font-size: 14px; color: var(--accent-glow, #00A896); margin-bottom: 10px;">Acesso Direto ao Repositório</h2>
+                <div class="repo-shortcuts">
+                    <a href="https://github.com/JoaoVictor85/aws-mwaa-terraform" target="_blank" class="shortcut-btn primary">
+                        <ion-icon name="logo-github"></ion-icon>
+                        <span>Ver no GitHub</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Visão geral do projeto MWAA -->
+            <section class="case-section">
+                <h2>1. Visão Geral</h2>
+                <p>Neste estudo, foi proposto o provisionamento de um ambiente orquestrado de pipelines de dados utilizando o Apache Airflow gerenciado na AWS (Amazon MWAA), focando no desenho de VPC, rede dedicada, segurança (IAM e SGs) e armazenamento no S3 para DAGs e requisitos via código.</p>
+            </section>
+
+            <!-- Tecnologias utilizadas no estudo MWAA -->
+            <section class="case-section tech-stack">
+                <h2>Tecnologias, Padrões & Serviços Utilizados</h2>
+                <div class="tech-icons">
+                    <i class="devicon-amazonwebservices-plain-wordmark colored" title="AWS"></i>
+                    <i class="devicon-terraform-plain colored" title="Terraform"></i>
+                    <i class="devicon-apache-plain colored" title="Apache Airflow"></i>
+                </div>
+            </section>
+        </article>
+
+    </div>
+
+    <!-- =========================================================
+         SCRIPT: CONTROLE DO CARROSSEL, FILTRO DE BUSCA E NAVEGAÇÃO SPA
+    ========================================================== -->
+    <script>
+        // Índice do slide ativo e lista filtrada de cards visíveis
+        let slideAtual = 0;
+        let cardsVisiveis = [];
+
+        // Inicializa o estado do carrossel após o carregamento do DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            atualizarVisibilidadeCards();
+        });
+
+        // Recalcula cards visíveis, aplica a classe .active e atualiza controles
+        function atualizarVisibilidadeCards() {
+            const cards = Array.from(document.querySelectorAll('.case-card'));
+            cardsVisiveis = cards.filter(card => card.style.display !== 'none');
+            
+            // Garante que slideAtual permaneça dentro dos limites do array visível
+            if (slideAtual >= cardsVisiveis.length) {
+                slideAtual = 0;
+            }
+
+            // Ativa apenas o card correspondente ao slide atual
+            cards.forEach(card => card.classList.remove('active'));
+            if (cardsVisiveis.length > 0) {
+                cardsVisiveis[slideAtual].classList.add('active');
+            }
+
+            construirBullets();
+            atualizarSetas();
+        }
+
+        // Reconstrói os botões numéricos de paginação conforme os cards visíveis
+        function construirBullets() {
+            const containerBullets = document.getElementById('carouselBullets');
+            containerBullets.innerHTML = '';
+
+            cardsVisiveis.forEach((card, index) => {
+                const bullet = document.createElement('button');
+                bullet.classList.add('bullet');
+                if (index === slideAtual) {
+                    bullet.classList.add('active');
+                }
+                bullet.innerText = `0${index + 1}`;
+                bullet.title = `Ir para slide ${index + 1}`;
+                bullet.setAttribute('onclick', `irParaSlide(${index})`);
+                containerBullets.appendChild(bullet);
+            });
+        }
+
+        // Habilita ou desabilita visualmente as setas quando há 1 ou nenhum card
+        function atualizarSetas() {
+            const btnPrev = document.querySelector('.btn-prev');
+            const btnNext = document.querySelector('.btn-next');
+
+            if (cardsVisiveis.length <= 1) {
+                btnPrev.style.opacity = '0.2';
+                btnPrev.style.pointerEvents = 'none';
+                btnNext.style.opacity = '0.2';
+                btnNext.style.pointerEvents = 'none';
+            } else {
+                btnPrev.style.opacity = '1';
+                btnPrev.style.pointerEvents = 'auto';
+                btnNext.style.opacity = '1';
+                btnNext.style.pointerEvents = 'auto';
+            }
+        }
+
+        // Avança ou retrocede pelos slides de forma circular
+        function mudarSlide(direcao) {
+            if (cardsVisiveis.length <= 1) return;
+
+            slideAtual += direcao;
+            if (slideAtual >= cardsVisiveis.length) {
+                slideAtual = 0;
+            } else if (slideAtual < 0) {
+                slideAtual = cardsVisiveis.length - 1;
+            }
+
+            atualizarVisibilidadeCards();
+        }
+
+        // Seleciona diretamente um slide pelo índice
+        function irParaSlide(index) {
+            slideAtual = index;
+            atualizarVisibilidadeCards();
+        }
+
+        // Ativa o estado visual de foco e animação na barra de busca
+        function ativarBusca() {
+            const wrapper = document.getElementById('searchWrapper');
+            const icon = document.getElementById('searchIcon');
+            const cursor = document.getElementById('terminalCursor');
+            const msg = document.getElementById('statusMsg');
+
+            wrapper.classList.add('foco-busca');
+            icon.setAttribute('name', 'reload-outline'); 
+            msg.innerText = "pesquisando projetos...";
+            cursor.style.display = 'none'; 
+        }
+
+        // Restaura o estado padrão da barra de busca ao perder o foco
+        function desativarBusca() {
+            const wrapper = document.getElementById('searchWrapper');
+            const icon = document.getElementById('searchIcon');
+            const cursor = document.getElementById('terminalCursor');
+            const input = document.getElementById('searchInput');
+            const msg = document.getElementById('statusMsg');
+
+            wrapper.classList.remove('foco-busca');
+            icon.setAttribute('name', 'terminal-outline'); 
+            
+            if (input.value === '') {
+                msg.innerText = "Pronto para carregar";
+                cursor.style.display = 'inline-block'; 
+            } else {
+                msg.innerText = `${cardsVisiveis.length} registros encontrados`;
+            }
+        }
+
+        // Filtra os cards pelo título ou descrição e sincroniza o carrossel
+        function filtrarCases() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const cards = document.getElementsByClassName('case-card');
+            const msg = document.getElementById('statusMsg');
+
+            for (let i = 0; i < cards.length; i++) {
+                const title = cards[i].getElementsByClassName('case-title')[0].innerText;
+                const desc = cards[i].getElementsByClassName('case-desc')[0].innerText;
+                
+                if (title.toLowerCase().indexOf(filter) > -1 || desc.toLowerCase().indexOf(filter) > -1) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+
+            atualizarVisibilidadeCards();
+
+            if (filter !== '') {
+                msg.innerText = `Pesquisando por "${filter}" (${cardsVisiveis.length} resultados)`;
+            }
+        }
+
+        // Alterna para a visualização detalhada do projeto selecionado
+        function abrirCase(caseId) {
+            document.getElementById('cases-list-view').style.display = 'none';
+            
+            const cases = document.querySelectorAll('.case-content');
+            cases.forEach(c => c.style.display = 'none');
+            
+            document.getElementById(caseId).style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Retorna da visualização detalhada para a lista em carrossel
+        function voltarParaLista() {
+            const cases = document.querySelectorAll('.case-content');
+            cases.forEach(c => c.style.display = 'none');
+            
+            document.getElementById('cases-list-view').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            atualizarVisibilidadeCards();
+        }
+    </script>
+</body>
+</html>
