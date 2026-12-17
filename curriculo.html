@@ -1,41 +1,45 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Configuração de codificação e responsividade -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Currículo - João Victor Santos</title>
     
-    <!-- Google Fonts -->
+    <!-- Favicon da aba do navegador -->
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    
+    <!-- Tipografia: Fira Code (estilo terminal) e Roboto (corpo do currículo) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
     
-    <!-- Link para o CSS Externo -->
+    <!-- Folha de estilos dedicada ao currículo e à impressão -->
     <link rel="stylesheet" href="css/curriculo.css">
 </head>
 <body>
 
-    <!-- Overlay Global de Console sutil no fundo da página -->
+    <!-- Camada visual de scanline sobre o fundo escuro -->
     <div class="scanline"></div>
 
-    <!-- Container de Navegação e Utilitários -->
+    <!-- Barra superior com retorno ao portfólio e botão de impressão -->
     <div class="top-nav-container">
-        <!-- Botão de Voltar para o Portfólio -->
+        <!-- Link para retornar à página principal do portfólio -->
         <a href="index.html" class="btn-voltar">
             <ion-icon name="arrow-back-outline"></ion-icon>
             <span>voltar_para_console.sh</span>
         </a>
 
-        <!-- Botão de Impressão Estratégico (Sem palavras, apenas o ícone de impressora) -->
+        <!-- Botão para acionar a impressão nativa ou salvar como PDF -->
         <button onclick="window.print()" class="btn-print" title="Imprimir Currículo">
             <ion-icon name="print-outline"></ion-icon>
         </button>
     </div>
 
-    <!-- Documento Principal -->
+    <!-- Folha principal do currículo -->
     <div class="resume-container">
         
-        <!-- Cabeçalho -->
+        <!-- Cabeçalho com identificação, especialidades e contatos -->
         <header class="resume-header">
             <h1>JOÃO VICTOR SANTOS DE ASSIS</h1>
             <h2>Cloud Operations | AWS Solutions Architect | DevOps</h2>
@@ -43,7 +47,7 @@
             <p>LinkedIn: linkedin.com/in/joão-victor-santos-de-assis-b938b133a</p>
         </header>
 
-        <!-- Resumo -->
+        <!-- Resumo executivo das qualificações -->
         <section class="resume-section">
             <h3>RESUMO DE QUALIFICAÇÕES</h3>
             <div class="section-content text-justify">
@@ -51,11 +55,12 @@
             </div>
         </section>
 
-        <!-- Experiência -->
+        <!-- Histórico de experiências profissionais -->
         <section class="resume-section">
             <h3>EXPERIÊNCIA PROFISSIONAL</h3>
             
             <div class="section-content">
+                <!-- Experiência atual em operações e nuvem -->
                 <div class="job-item">
                     <div class="job-header">
                         <span class="job-title">SysOps Trainee / Estagiário SysOps</span>
@@ -72,6 +77,7 @@
                     </ul>
                 </div>
 
+                <!-- Experiência anterior na área contábil e administrativa -->
                 <div class="job-item">
                     <div class="job-header">
                         <span class="job-title">Assistente de Contabilidade / Auxiliar de Escritório / Estagiário</span>
@@ -88,7 +94,7 @@
             </div>
         </section>
 
-        <!-- Formação Acadêmica -->
+        <!-- Formação acadêmica e cursos de formação -->
         <section class="resume-section">
             <h3>FORMAÇÃO ACADÊMICA</h3>
             <div class="section-content">
@@ -103,7 +109,7 @@
             </div>
         </section>
 
-        <!-- Certificações -->
+        <!-- Certificações e credenciais -->
         <section class="resume-section">
             <h3>CERTIFICAÇÕES</h3>
             <div class="section-content">
@@ -117,7 +123,7 @@
             </div>
         </section>
 
-        <!-- Habilidades Técnicas -->
+        <!-- Resumo de ferramentas, tecnologias e competências -->
         <section class="resume-section">
             <h3>HABILIDADES TÉCNICAS</h3>
             <div class="section-content">
@@ -128,7 +134,7 @@
 
     </div>
 
-    <!-- Ion Icons -->
+    <!-- Biblioteca de ícones UI (IonIcons) -->
     <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
 </body>

@@ -1,31 +1,35 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Metadados básicos e responsividade -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cases de Sucesso - João Victor Santos</title>
     
-    <!-- Google Fonts -->
+    <!-- Favicon da aba do navegador -->
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    
+    <!-- Tipografia: Fira Code (estilo terminal) e Roboto (texto corrido) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
     
-    <!-- Dev Icon Fonts -->
+    <!-- Ícones de tecnologias e serviços (DevIcons) -->
     <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     
-    <!-- Ion Icons -->
+    <!-- Biblioteca de ícones UI (IonIcons) -->
     <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
     
-    <!-- CSS dos Cases -->
+    <!-- Folha de estilos dedicada à página de cases -->
     <link rel="stylesheet" href="css/cases.css">
 </head>
 <body>
 
-    <!-- Overlay Global de Console sutil no fundo da página -->
+    <!-- Camada visual de scanline sobre o fundo -->
     <div class="scanline"></div>
 
-    <!-- Barra Superior de Navegação -->
+    <!-- Barra superior com retorno ao console inicial -->
     <div class="top-bar">
         <a href="index.html" class="btn-voltar">
             <ion-icon name="arrow-back-outline"></ion-icon> 
@@ -33,16 +37,20 @@
         </a>
     </div>
 
+    <!-- Container central da aplicação -->
     <div class="container">
         
-        <!-- Tela Principal: Lista de Cases (Agora em formato de Carrossel) -->
+        <!-- =========================================================
+             VISTA PRINCIPAL: CABEÇALHO, BUSCA E CARROSSEL DE CARDS
+        ========================================================== -->
         <div id="cases-list-view">
+            <!-- Cabeçalho da página e barra de filtro -->
             <header class="page-header">
                 <div class="badge-git">git log --oneline // cases</div>
                 <h1>Meus Cases de Sucesso</h1>
                 <p class="role-desc">Projetos reais de arquitetura, automação e otimização de infraestrutura na AWS.</p>
                 
-                <!-- Barra de Pesquisa Animada -->
+                <!-- Barra de pesquisa em estilo terminal com status em tempo real -->
                 <div class="search-wrapper" id="searchWrapper">
                     <div class="search-bar">
                         <ion-icon name="terminal-outline" class="search-icon-anim" id="searchIcon"></ion-icon>
@@ -58,18 +66,18 @@
                 </div>
             </header>
 
-            <!-- Palco do Carrossel -->
+            <!-- Carrossel de cards de cases -->
             <div class="carousel-container">
-                <!-- Botão Esquerdo -->
+                <!-- Botão para navegar ao card anterior -->
                 <button class="carousel-nav btn-prev" onclick="mudarSlide(-1)" title="Caso Anterior">
                     <ion-icon name="chevron-back-outline"></ion-icon>
                 </button>
 
-                <!-- Área de Visualização com Transições em Grid Única -->
+                <!-- Área de visualização dos cards no carrossel -->
                 <div class="carousel-view">
                     <div class="cases-grid" id="casesGrid">
                         
-                        <!-- CARD: Case 1 -->
+                        <!-- CARD: Case 1 (Comentado temporariamente para ocultação na lista)
                         <div class="case-card active" data-index="0" onclick="abrirCase('case-1')">
                             <div class="card-edge"></div>
                             <div class="diff-wrapper">
@@ -87,7 +95,7 @@
                             <span class="read-more">Ler Case Completo <ion-icon name="arrow-forward-outline"></ion-icon></span>
                         </div>
 
-                        <!-- CARD: Case 2 -->
+                         CARD: Case 2 
                         <div class="case-card" data-index="1" onclick="abrirCase('case-2')">
                             <div class="card-edge"></div>
                             <div class="diff-wrapper">
@@ -105,7 +113,7 @@
                             <span class="read-more">Ler Case Completo <ion-icon name="arrow-forward-outline"></ion-icon></span>
                         </div>
 
-                        <!-- CARD: Case 3 -->
+                        CARD: Case 3 
                         <div class="case-card" data-index="2" onclick="abrirCase('case-3')">
                             <div class="card-edge"></div>
                             <div class="diff-wrapper">
@@ -121,40 +129,41 @@
                             <h3 class="case-title">Alta Disponibilidade (99.99%) e Disaster Recovery Multi-Region na AWS</h3>
                             <p class="case-desc">Desenho e implementação de arquitetura resiliente com failover automático usando Route53, RDS Multi-AZ e Auto Scaling Groups.</p>
                             <span class="read-more">Ler Case Completo <ion-icon name="arrow-forward-outline"></ion-icon></span>
-                        </div>
+                        </div> -->
 
                     </div>
                 </div>
 
-                <!-- Botão Direito -->
+                <!-- Botão para navegar ao próximo card -->
                 <button class="carousel-nav btn-next" onclick="mudarSlide(1)" title="Próximo Caso">
                     <ion-icon name="chevron-forward-outline"></ion-icon>
                 </button>
             </div>
 
-            <!-- Controles de Paginação (Bullets por ID do Case) -->
-            <div class="carousel-bullets" id="carouselBullets">
-                <!-- Inserido de forma dinâmica baseada no array visível -->
-            </div>
+            <!-- Paginação numérica gerada dinamicamente via JavaScript -->
+            <div class="carousel-bullets" id="carouselBullets"></div>
         </div>
 
         <!-- =========================================================
-             CONTEÚDO DOS CASES (Navegação SPA Oculta por padrão)
+             VISTA DETALHADA DOS CASES (Oculta até seleção pelo usuário)
         ========================================================== -->
 
-        <!-- CASE 1 COMPLETO -->
+        <!-- Case 1: Migração para EKS e Terraform -->
         <article id="case-1" class="case-content" style="display: none;">
+            <!-- Botão para retornar à listagem do carrossel -->
             <button class="btn-voltar-lista" onclick="voltarParaLista()">
                 <ion-icon name="list-outline"></ion-icon> Voltar para a lista de Cases
             </button>
             
             <h1>Redução de 42% nos custos de infraestrutura AWS e deploy zero-downtime com EKS e Terraform</h1>
             
+            <!-- Contexto inicial do ambiente -->
             <section class="case-section">
                 <h2>1. Contexto e Arquitetura Inicial</h2>
                 <p>O cliente possuía uma aplicação em nuvem monolítica rodando em instâncias EC2 superdimensionadas (oversized) e gerenciadas de forma manual. Os deployments exigiam janelas de manutenção nas madrugadas, causando indisponibilidade frequente. Não havia visibilidade granular sobre os custos, resultando em desperdício em ambientes de homologação que ficavam ligados 24/7.</p>
             </section>
 
+            <!-- Objetivos definidos para o projeto -->
             <section class="case-section">
                 <h2>2. O Desafio e os Objetivos</h2>
                 <ul>
@@ -164,6 +173,7 @@
                 </ul>
             </section>
 
+            <!-- Arquitetura e ferramentas adotadas -->
             <section class="case-section">
                 <h2>3. Solução Técnica e Stack AWS</h2>
                 <p>A decisão foi modernizar a carga de trabalho através da containerização e orquestração gerenciada.</p>
@@ -175,11 +185,13 @@
                 </ul>
             </section>
 
+            <!-- Estratégia de implantação e migração -->
             <section class="case-section">
                 <h2>4. Execução e Migração</h2>
                 <p>A migração foi realizada utilizando a estratégia <em>Canary Deployment</em>. Criamos a nova infraestrutura em paralelo via Terraform. Redirecionamos 5% do tráfego do Route53 para o novo cluster EKS. Após 48 horas de monitoramento sem anomalias, aumentamos o peso gradativamente até 100%. O banco de dados foi migrado usando o AWS DMS (Database Migration Service) com replicação contínua para evitar perda de dados.</p>
             </section>
 
+            <!-- Tabela comparativa de indicadores -->
             <section class="case-section">
                 <h2>5. Resultados e Métricas</h2>
                 <div class="table-scroll">
@@ -217,11 +229,13 @@
                 </div>
             </section>
 
+            <!-- Aprendizados e melhorias futuras -->
             <section class="case-section">
                 <h2>6. Lições Aprendidas e Próximos Passos</h2>
                 <p>A adoção do EKS trouxe grande resiliência, mas a curva de aprendizado inicial da equipe de desenvolvimento foi um desafio. Para o futuro, mapeamos a implementação do Karpenter para um Auto Scaling de nós ainda mais rápido e agressivo, e a adoção de Chaos Engineering para testar a resiliência dos Pods em horário comercial.</p>
             </section>
 
+            <!-- Ícones da stack utilizada no Case 1 -->
             <section class="case-section tech-stack">
                 <h2>7. Tecnologias & Padrões Utilizados</h2>
                 <div class="tech-icons">
@@ -236,23 +250,27 @@
             </section>
         </article>
 
-        <!-- CASE 2 COMPLETO -->
+        <!-- Case 2: Automação de CI/CD com GitHub Actions -->
         <article id="case-2" class="case-content" style="display: none;">
+            <!-- Botão para retornar à listagem do carrossel -->
             <button class="btn-voltar-lista" onclick="voltarParaLista()">
                 <ion-icon name="list-outline"></ion-icon> Voltar para a lista de Cases
             </button>
             <h1>Otimização de CI/CD: Redução do Lead Time de 45 para 6 minutos com GitHub Actions</h1>
             
+            <!-- Cenário inicial e gargalos de deploy -->
             <section class="case-section">
                 <h2>1. Contexto e Desafio</h2>
                 <p>A equipe enfrentava deploys lentos, manuais e vulneráveis a falhas humanas, o que elevava o tempo total de envio (lead time) para produção a 45 minutos. A falta de testes de integração automatizados e builds inconsistentes frequentemente causava paradas em homologação.</p>
             </section>
 
+            <!-- Pipeline e automações implementadas -->
             <section class="case-section">
                 <h2>2. Solução Implementada</h2>
                 <p>Criamos um fluxo de pipeline centralizado usando GitHub Actions com execuções paralelas para diminuir o gargalo. Implementamos testes automatizados integrados (linters, testes de unidade), cache avançado para dependências e build automatizado. O deploy passou a ser feito de maneira rápida e segura diretamente em ambientes da AWS por meio do GitHub Actions e rotinas de IAC.</p>
             </section>
 
+            <!-- Tabela de ganhos operacionais -->
             <section class="case-section">
                 <h2>3. Resultados Alcançados</h2>
                 <div class="table-scroll">
@@ -285,6 +303,7 @@
                 </div>
             </section>
 
+            <!-- Ícones da stack utilizada no Case 2 -->
             <section class="case-section tech-stack">
                 <h2>4. Tecnologias & Padrões Utilizados</h2>
                 <div class="tech-icons">
@@ -297,18 +316,21 @@
             </section>
         </article>
 
-        <!-- CASE 3 COMPLETO -->
+        <!-- Case 3: Alta disponibilidade e Disaster Recovery Multi-Region -->
         <article id="case-3" class="case-content" style="display: none;">
+            <!-- Botão para retornar à listagem do carrossel -->
             <button class="btn-voltar-lista" onclick="voltarParaLista()">
                 <ion-icon name="list-outline"></ion-icon> Voltar para a lista de Cases
             </button>
             <h1>Alta Disponibilidade (99.99%) e Disaster Recovery Multi-Region na AWS</h1>
             
+            <!-- Desenho da estratégia Multi-Region -->
             <section class="case-section">
                 <h2>1. Arquitetura Proposta</h2>
                 <p>Para assegurar total continuidade de um sistema crítico do cliente, desenhamos e testamos uma arquitetura Multi-Region ativa-passiva altamente redundante e com replicação de dados em tempo real, garantindo resiliência total contra falhas em regiões completas da AWS.</p>
             </section>
 
+            <!-- Componentes de failover, replicação e IaC -->
             <section class="case-section">
                 <h2>2. Detalhes de Implementação</h2>
                 <ul>
@@ -318,6 +340,7 @@
                 </ul>
             </section>
 
+            <!-- Indicadores de RTO e RPO -->
             <section class="case-section">
                 <h2>3. Métricas de Resiliência</h2>
                 <div class="table-scroll">
@@ -345,6 +368,7 @@
                 </div>
             </section>
 
+            <!-- Ícones da stack utilizada no Case 3 -->
             <section class="case-section tech-stack">
                 <h2>4. Tecnologias & Padrões Utilizados</h2>
                 <div class="tech-icons">
@@ -358,27 +382,30 @@
 
     </div>
 
-    <!-- Script para Carrossel, navegação SPA e Pesquisa -->
+    <!-- =========================================================
+         SCRIPT: CONTROLE DO CARROSSEL, FILTRO DE BUSCA E NAVEGAÇÃO SPA
+    ========================================================== -->
     <script>
-        // Array de Índices Visíveis (Muda dinamicamente com a barra de pesquisa)
+        // Estado de navegação do carrossel e lista filtrada de cards visíveis
         let slideAtual = 0;
         let cardsVisiveis = [];
 
-        // Inicializa o Carrossel na Carga do DOM
+        // Inicializa o estado do carrossel ao carregar o DOM
         document.addEventListener('DOMContentLoaded', () => {
             atualizarVisibilidadeCards();
         });
 
+        // Recalcula os cards visíveis, ativa o slide atual e atualiza controles
         function atualizarVisibilidadeCards() {
             const cards = Array.from(document.querySelectorAll('.case-card'));
             cardsVisiveis = cards.filter(card => card.style.display !== 'none');
             
-            // Certifica-se de que o slide atual não está fora do escopo visível
+            // Garante que o índice não ultrapasse a quantidade de cards disponíveis
             if (slideAtual >= cardsVisiveis.length) {
                 slideAtual = 0;
             }
 
-            // Ativa apenas o card de índice correspondente no grupo filtrado
+            // Marca apenas o card ativo dentro do subconjunto visível
             cards.forEach(card => card.classList.remove('active'));
             if (cardsVisiveis.length > 0) {
                 cardsVisiveis[slideAtual].classList.add('active');
@@ -388,7 +415,7 @@
             atualizarSetas();
         }
 
-        // Constrói os Bullets ou Números na parte inferior
+        // Gera os botões numéricos de paginação de acordo com os cards visíveis
         function construirBullets() {
             const containerBullets = document.getElementById('carouselBullets');
             containerBullets.innerHTML = '';
@@ -399,14 +426,14 @@
                 if (index === slideAtual) {
                     bullet.classList.add('active');
                 }
-                bullet.innerText = `0${index + 1}`; // Número em estilo console (01, 02)
+                bullet.innerText = `0${index + 1}`;
                 bullet.title = `Ir para slide ${index + 1}`;
                 bullet.setAttribute('onclick', `irParaSlide(${index})`);
                 containerBullets.appendChild(bullet);
             });
         }
 
-        // Habilita/Desabilita Setas
+        // Desabilita visualmente as setas quando há apenas um ou nenhum card visível
         function atualizarSetas() {
             const btnPrev = document.querySelector('.btn-prev');
             const btnNext = document.querySelector('.btn-next');
@@ -424,27 +451,27 @@
             }
         }
 
-        // Mudar de Slide pelas Setas Laterais (Apoia Transições Infinitas)
+        // Avança ou retrocede no carrossel de forma circular
         function mudarSlide(direcao) {
             if (cardsVisiveis.length <= 1) return;
 
             slideAtual += direcao;
             if (slideAtual >= cardsVisiveis.length) {
-                slideAtual = 0; // Vai pro primeiro
+                slideAtual = 0;
             } else if (slideAtual < 0) {
-                slideAtual = cardsVisiveis.length - 1; // Vai pro último
+                slideAtual = cardsVisiveis.length - 1;
             }
 
             atualizarVisibilidadeCards();
         }
 
-        // Navegação Direta via ID ou Bullet de Rodapé
+        // Seleciona diretamente um slide pelo índice
         function irParaSlide(index) {
             slideAtual = index;
             atualizarVisibilidadeCards();
         }
 
-        // Animações da Barra de Pesquisa Baseadas em Foco
+        // Ativa o estado visual de foco na barra de pesquisa
         function ativarBusca() {
             const wrapper = document.getElementById('searchWrapper');
             const icon = document.getElementById('searchIcon');
@@ -457,6 +484,7 @@
             cursor.style.display = 'none'; 
         }
 
+        // Restaura o estado padrão da barra de pesquisa ao perder o foco
         function desativarBusca() {
             const wrapper = document.getElementById('searchWrapper');
             const icon = document.getElementById('searchIcon');
@@ -475,7 +503,7 @@
             }
         }
 
-        // Filtro com adaptação do carrossel em tempo real
+        // Filtra os cards pelo título ou descrição e sincroniza o carrossel
         function filtrarCases() {
             const input = document.getElementById('searchInput');
             const filter = input.value.toLowerCase();
@@ -493,7 +521,6 @@
                 }
             }
 
-            // Reconstrói e ajusta as posições com base nos filtros
             atualizarVisibilidadeCards();
 
             if (filter !== '') {
@@ -501,7 +528,7 @@
             }
         }
 
-        // SPA: Abrir / Fechar os Cases
+        // Oculta a lista e exibe o artigo completo do case selecionado
         function abrirCase(caseId) {
             document.getElementById('cases-list-view').style.display = 'none';
             
@@ -512,6 +539,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        // Fecha o case aberto e retorna para a visualização em carrossel
         function voltarParaLista() {
             const cases = document.querySelectorAll('.case-content');
             cases.forEach(c => c.style.display = 'none');
@@ -519,7 +547,6 @@
             document.getElementById('cases-list-view').style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
             
-            // Força a redramatização do carrossel para assegurar a consistência visual
             atualizarVisibilidadeCards();
         }
     </script>
