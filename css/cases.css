@@ -1,6 +1,8 @@
-/* =========================================
-   Reset, Fontes e Variáveis DevOps (v1.1.2)
-========================================= */
+/* =========================================================================
+   RESET GLOBAL, VARIÁVEIS DE TEMA E ESTILOS BASE
+   ========================================================================= */
+
+/* Reset universal e tipografia base */
 * {
     margin: 0;
     padding: 0;
@@ -8,21 +10,22 @@
     font-family: 'Roboto', sans-serif;
 }
 
+/* Paleta de cores e tokens visuais do tema DevOps/Terminal */
 :root {
-    --bg-dark: #0B0E14;         /* Escuro DevOps / Back de Console */
-    --pane-bg: #0F1622;         /* Painel de Alto Nível */
-    --accent-glow: #00A896;     /* Verde-petróleo característico */
-    --accent-bright: #00FF7F;   /* Verde-cibernético de sucesso/status */
-    --term-amber: #EEDD82;      /* Alerta/Git terminal */
-    --border-dim: #1D293B;      /* Divisórias do pipeline */
-    --text-primary: #FFFFFF;    /* Títulos em forte destaque */
-    --text-muted: #94A3B8;      /* Textos corridos */
-    --terminal-head: #1A2433;   /* Topo das caixas console */
+    --bg-dark: #0B0E14;         /* Fundo principal escuro da aplicação */
+    --pane-bg: #0F1622;         /* Fundo de cards, barras e painéis */
+    --accent-glow: #00A896;     /* Verde-petróleo de destaque secundário */
+    --accent-bright: #00FF7F;   /* Verde-cibernético para estados ativos e hover */
+    --term-amber: #EEDD82;      /* Destaque âmbar para comandos e navegação */
+    --border-dim: #1D293B;      /* Bordas sutis de separação */
+    --text-primary: #FFFFFF;    /* Cor principal de títulos e textos em destaque */
+    --text-muted: #94A3B8;      /* Cor secundária para textos descritivos */
+    --terminal-head: #1A2433;   /* Fundo de cabeçalhos em estilo terminal */
 }
 
+/* Fundo da página com sobreposição escura e imagem fixa de arquitetura */
 body {
     background-color: var(--bg-dark);
-    /* O gradiente escuro + imagem de arquitetura agora ficam integrados de forma discreta */
     background-image: 
         linear-gradient(rgba(11, 14, 20, 0.95), rgba(11, 14, 20, 0.95)), 
         url('../img/arquitetura.png'); 
@@ -36,7 +39,7 @@ body {
     padding-bottom: 60px;
 }
 
-/* Efeito Scanline sutil no fundo */
+/* Camada decorativa de scanline sobre a tela sem bloquear cliques */
 .scanline {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
@@ -47,9 +50,11 @@ body {
     opacity: 0.12;
 }
 
-/* =========================================
-   Barra Superior (Voltar ao Portfólio)
-========================================= */
+/* =========================================================================
+   BARRA SUPERIOR E NAVEGAÇÃO DE RETORNO
+   ========================================================================= */
+
+/* Faixa superior com botão de retorno ao console inicial */
 .top-bar {
     background-color: var(--pane-bg);
     border-bottom: 1px solid var(--border-dim);
@@ -58,6 +63,7 @@ body {
     align-items: center;
 }
 
+/* Botão estilo terminal para voltar ao index.html */
 .btn-voltar {
     display: inline-flex;
     align-items: center;
@@ -74,6 +80,7 @@ body {
     background-color: rgba(15, 22, 34, 0.6);
 }
 
+/* Feedback visual ao passar o mouse no botão voltar */
 .btn-voltar:hover {
     color: var(--accent-bright);
     border-color: var(--accent-bright);
@@ -81,23 +88,24 @@ body {
     transform: translateX(-3px);
 }
 
-/* =========================================
-   Container Principal
-========================================= */
+/* =========================================================================
+   CONTAINER E CABEÇALHO DA PÁGINA
+   ========================================================================= */
+
+/* Container centralizado da listagem e da visualização detalhada */
 .container {
     max-width: 1000px;
     margin: 40px auto;
     padding: 0 20px;
 }
 
-/* =========================================
-   Header de Seção
-========================================= */
+/* Cabeçalho principal da seção de cases */
 .page-header {
     text-align: center;
     margin-bottom: 45px;
 }
 
+/* Tag superior simulando comando git */
 .badge-git {
     font-family: 'Fira Code', monospace;
     font-size: 11px;
@@ -110,6 +118,7 @@ body {
     text-transform: lowercase;
 }
 
+/* Título principal da tela de cases */
 .page-header h1 {
     font-size: 34px;
     color: var(--text-primary);
@@ -118,15 +127,18 @@ body {
     margin-bottom: 8px;
 }
 
+/* Subtítulo descritivo da seção */
 .role-desc {
     font-size: 14px;
     opacity: 0.7;
     margin-bottom: 25px;
 }
 
-/* =========================================
-   Barra de Pesquisa de Console (Animação Standby e Foco)
-========================================= */
+/* =========================================================================
+   BARRA DE PESQUISA EM ESTILO CONSOLE
+   ========================================================================= */
+
+/* Caixa externa da barra de busca */
 .search-wrapper {
     margin: 30px auto 0;
     max-width: 620px;
@@ -139,18 +151,21 @@ body {
     box-shadow: 0 4px 15px rgba(0,0,0,0.3);
 }
 
+/* Linha horizontal com ícone e campo de entrada */
 .search-bar {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
+/* Ícone da barra de pesquisa */
 .search-icon-anim {
     font-size: 20px;
     color: var(--accent-glow);
     transition: color 0.3s ease, transform 0.3s ease;
 }
 
+/* Área flexível do input e cursor do terminal */
 .input-container {
     flex: 1;
     display: flex;
@@ -158,6 +173,7 @@ body {
     position: relative;
 }
 
+/* Campo de texto para filtrar cases */
 .search-bar input {
     width: 100%;
     background: transparent;
@@ -169,7 +185,7 @@ body {
     outline: none;
 }
 
-/* Cursor Pulsante (Standby) */
+/* Cursor piscante exibido quando a busca está em standby */
 .terminal-cursor {
     display: inline-block;
     width: 8px;
@@ -179,12 +195,13 @@ body {
     animation: cursorBlink 1s step-end infinite;
 }
 
+/* Animação de piscar do cursor do terminal */
 @keyframes cursorBlink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
 }
 
-/* Informações extras da barra de pesquisa */
+/* Rodapé interno com indicador de status da busca */
 .search-status-bar {
     display: flex;
     align-items: center;
@@ -197,6 +214,7 @@ body {
     padding-top: 6px;
 }
 
+/* Ponto luminoso de status ativo */
 .status-indicator-dot {
     width: 6px;
     height: 6px;
@@ -206,34 +224,40 @@ body {
     animation: indicatorPulse 2.5s infinite ease-in-out;
 }
 
+/* Animação de pulsação do indicador de status */
 @keyframes indicatorPulse {
     0%, 100% { transform: scale(1); opacity: 0.6; }
     50% { transform: scale(1.3); opacity: 1; }
 }
 
+/* Mensagem de status da pesquisa */
 .status-msg {
     opacity: 0.8;
 }
 
-/* Animação com foco de Pesquisa */
+/* Destaque visual quando o campo de busca está focado */
 .foco-busca {
     border-color: var(--accent-bright);
     box-shadow: 0 0 20px rgba(0, 255, 127, 0.2), inset 0 0 4px rgba(0, 255, 127, 0.1);
     transform: scale(1.02);
 }
 
+/* Rotação contínua do ícone durante o foco na busca */
 .foco-busca .search-icon-anim {
     color: var(--accent-bright);
-    animation: gearRotate 1.5s linear infinite; /* Rotação da busca */
+    animation: gearRotate 1.5s linear infinite;
 }
 
+/* Animação de giro do ícone de busca */
 @keyframes gearRotate {
     100% { transform: rotate(360deg); }
 }
 
-/* =========================================
-   Estrutura e Paginação do Carrossel 🎠 (Sem Scroll!)
-========================================= */
+/* =========================================================================
+   CARROSSEL DE CARDS E PAGINAÇÃO
+   ========================================================================= */
+
+/* Container horizontal com setas laterais e área do slide */
 .carousel-container {
     display: flex;
     align-items: center;
@@ -243,34 +267,33 @@ body {
     max-width: 860px;
 }
 
+/* Janela de exibição que mantém altura mínima estável */
 .carousel-view {
     flex: 1;
     overflow: hidden;
     position: relative;
-    min-height: 380px; /* Alinha o tamanho do card de forma estável */
+    min-height: 380px;
 }
 
-/* Transforma o Grid em uma pilha única onde só o ativo aparece */
+/* Grid de coluna única que empilha os cards na mesma célula */
 .cases-grid {
     display: grid;
     grid-template-columns: 1fr;
     width: 100%;
 }
 
+/* Card individual de case (oculto por padrão até receber .active) */
 .case-card {
-    grid-area: 1 / 1 / 2 / 2; /* Sobrepõe os cards no mesmo espaço */
+    grid-area: 1 / 1 / 2 / 2;
     background-color: var(--pane-bg);
     border: 1px solid var(--border-dim);
     border-radius: 8px;
     padding: 26px;
     cursor: pointer;
-    
-    /* Configuração de Oculto / Off-screen */
     opacity: 0;
     pointer-events: none;
     transform: scale(0.96) translateX(30px);
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, border-color 0.3s ease;
-    
     display: flex;
     flex-direction: column;
     position: relative;
@@ -278,7 +301,7 @@ body {
     z-index: 1;
 }
 
-/* Exibe o Card Ativo com Efeito de Fade */
+/* Estado visível e interativo do card selecionado no carrossel */
 .case-card.active {
     opacity: 1;
     pointer-events: auto;
@@ -286,7 +309,7 @@ body {
     z-index: 5;
 }
 
-/* Detalhe estético de borda superior */
+/* Cantoneira decorativa no canto superior esquerdo do card */
 .card-edge {
     position: absolute;
     top: 3px;
@@ -297,16 +320,18 @@ body {
     border-left: 2px solid var(--accent-glow);
 }
 
+/* Borda e sombra ao passar o mouse sobre o card */
 .case-card:hover {
     border-color: var(--accent-glow);
     box-shadow: 0 10px 20px rgba(0,0,0,0.4);
 }
 
+/* Iluminação da cantoneira no hover do card */
 .case-card:hover .card-edge {
     border-color: var(--accent-bright);
 }
 
-/* Botões Laterais (Carrossel Terminal) */
+/* Botões circulares de navegação anterior/próximo */
 .carousel-nav {
     background: rgba(26, 36, 51, 0.5);
     border: 1px solid var(--border-dim);
@@ -324,6 +349,7 @@ body {
     outline: none;
 }
 
+/* Hover dos botões de navegação do carrossel */
 .carousel-nav:hover {
     background-color: var(--pane-bg);
     color: var(--accent-bright);
@@ -332,7 +358,7 @@ body {
     transform: scale(1.08);
 }
 
-/* Bullets de Rodapé Terminal (01, 02, etc.) */
+/* Faixa inferior com botões numéricos de paginação */
 .carousel-bullets {
     display: flex;
     justify-content: center;
@@ -341,6 +367,7 @@ body {
     margin-top: 35px;
 }
 
+/* Botão numerado de paginação */
 .bullet {
     background-color: rgba(26, 36, 51, 0.5);
     border: 1px solid var(--border-dim);
@@ -354,6 +381,7 @@ body {
     outline: none;
 }
 
+/* Destaque do botão de paginação correspondente ao slide ativo */
 .bullet.active {
     background-color: rgba(0, 168, 150, 0.1);
     color: var(--accent-bright);
@@ -363,9 +391,11 @@ body {
     transform: translateY(-1px);
 }
 
-/* =========================================
-   Tags de Dificuldade (Com pointer de Gota)
-========================================= */
+/* =========================================================================
+   MEDIDOR DE COMPLEXIDADE E TEXTOS DO CARD
+   ========================================================================= */
+
+/* Linha superior com rótulo de dificuldade e barra segmentada */
 .diff-wrapper {
     display: flex;
     align-items: center;
@@ -373,6 +403,7 @@ body {
     margin-bottom: 25px; 
 }
 
+/* Rótulo textual do nível de dificuldade */
 .diff-text {
     font-family: 'Fira Code', monospace;
     font-size: 11px;
@@ -383,54 +414,59 @@ body {
     width: 105px; 
 }
 
+/* Barra de 4 segmentos que indica a complexidade */
 .diff-meter {
     position: relative;
     display: flex;
     width: 120px;
-    height: 18px; /* Altura para destacar a gota */
+    height: 18px;
     border: 1.5px solid var(--border-dim); 
     border-radius: 4px;
     background-color: rgba(11, 14, 20, 0.6); 
 }
 
+/* Cada divisão interna do medidor */
 .diff-segment {
     flex: 1;
     border-right: 1.5px solid var(--border-dim); 
     z-index: 2;
 }
 
+/* Remove a borda direita no último segmento */
 .diff-segment:last-child {
     border-right: none;
 }
 
-/* Segmentos preenchidos por cor de complexidade */
+/* Preenchimento dos segmentos para nível Intermediário */
 .diff-meter.medium .diff-segment:nth-child(1) { background-color: var(--accent-glow); }
 .diff-meter.medium .diff-segment:nth-child(2) { background-color: var(--term-amber); }
 
+/* Preenchimento dos segmentos para nível Avançado */
 .diff-meter.hard .diff-segment:nth-child(1) { background-color: var(--accent-glow); }
 .diff-meter.hard .diff-segment:nth-child(2) { background-color: var(--term-amber); }
-.diff-meter.hard .diff-segment:nth-child(3) { background-color: #FF5F56; } /* Vermelho/Laranja de Alerta */
+.diff-meter.hard .diff-segment:nth-child(3) { background-color: #FF5F56; }
 
+/* Preenchimento dos segmentos para nível Especialista */
 .diff-meter.expert .diff-segment:nth-child(1) { background-color: var(--accent-glow); }
 .diff-meter.expert .diff-segment:nth-child(2) { background-color: var(--term-amber); }
 .diff-meter.expert .diff-segment:nth-child(3) { background-color: #FF5F56; }
-.diff-meter.expert .diff-segment:nth-child(4) { background-color: #BA55D3; } /* Roxo para Expert */
+.diff-meter.expert .diff-segment:nth-child(4) { background-color: #BA55D3; }
 
-/* Pointer de Gota */
+/* Indicador em formato de gota abaixo da barra */
 .diff-pointer {
     position: absolute;
-    bottom: -18px; /* Posição perfeita logo abaixo do medidor */
+    bottom: -18px;
     font-size: 22px;
     z-index: 10;
     transition: all 0.3s ease;
 }
 
-/* Posições dinâmicas para a gota conforme a complexidade */
+/* Posição e cor da gota por nível de dificuldade */
 .diff-meter.medium .diff-pointer { left: calc(37.5% - 11px); color: var(--term-amber); }
 .diff-meter.hard .diff-pointer { left: calc(62.5% - 11px); color: #FF5F56; }
 .diff-meter.expert .diff-pointer { left: calc(87.5% - 11px); color: #BA55D3; }
 
-/* Títulos do Card */
+/* Título do card */
 .case-title {
     font-size: 18px;
     font-weight: 700;
@@ -439,6 +475,7 @@ body {
     line-height: 1.4;
 }
 
+/* Resumo curto do card */
 .case-desc {
     font-size: 14.5px;
     color: var(--text-muted);
@@ -447,9 +484,7 @@ body {
     text-align: justify;
 }
 
-/* =========================================
-   Botão Ler Case Completo (Estilo Portfólio)
-========================================= */
+/* Botão de chamada para abrir o case completo */
 .read-more {
     margin-top: auto; 
     padding: 10px 18px;
@@ -467,6 +502,7 @@ body {
     width: fit-content; 
 }
 
+/* Destaque do botão ao passar o mouse sobre o card */
 .case-card:hover .read-more {           
     background-color: rgba(0, 168, 150, 0.1);
     color: var(--accent-bright);
@@ -474,9 +510,11 @@ body {
     box-shadow: 0 0 10px rgba(0, 255, 127, 0.15);
 }
 
-/* =========================================
-   Estrutura do Case Expandido (Individual)
-========================================= */
+/* =========================================================================
+   VISUALIZAÇÃO DETALHADA DO CASE (SPA)
+   ========================================================================= */
+
+/* Botão para retornar da leitura detalhada para a lista de cases */
 .btn-voltar-lista {
     background: var(--pane-bg);
     border: 1px dashed var(--border-dim);
@@ -494,12 +532,14 @@ body {
     transition: all 0.3s ease;
 }
 
+/* Hover do botão de retorno para a lista */
 .btn-voltar-lista:hover {
     background: rgba(0, 255, 127, 0.05);
     border-color: var(--accent-bright);
     color: var(--accent-bright);
 }
 
+/* Título principal dentro do artigo expandido */
 .case-content h1 {
     font-size: 30px;
     color: var(--text-primary);
@@ -509,6 +549,7 @@ body {
     line-height: 1.35;
 }
 
+/* Container principal do case expandido */
 .case-content {
     background-color: var(--pane-bg);
     border: 1px solid var(--border-dim);
@@ -517,7 +558,7 @@ body {
     position: relative;
 }
 
-/* Seções Internas do Documento */
+/* Blocos temáticos internos do case */
 .case-section {
     margin-bottom: 40px;
     background-color: rgba(11, 14, 20, 0.7); 
@@ -526,6 +567,7 @@ body {
     border-left: 4px solid var(--accent-glow);
 }
 
+/* Subtítulos de cada seção do case */
 .case-section h2 {
     color: var(--accent-glow);
     font-family: 'Fira Code', monospace;
@@ -535,18 +577,21 @@ body {
     letter-spacing: 0.5px;
 }
 
+/* Parágrafos das seções do case */
 .case-section p {
     font-size: 15px;
     color: var(--text-muted);
     text-align: justify;
 }
 
+/* Listas de tópicos dentro das seções */
 .case-section ul {
     list-style-type: square;
     margin-left: 20px;
     margin-top: 10px;
 }
 
+/* Itens de lista das seções */
 .case-section li {
     margin-bottom: 8px;
     font-size: 15px;
@@ -554,11 +599,16 @@ body {
     text-align: justify;
 }
 
+/* Ênfase em termos-chave dentro das seções */
 .case-section strong {
     color: var(--text-primary);
 }
 
-/* Tabela de Resultados do Pipeline */
+/* =========================================================================
+   TABELA DE RESULTADOS E ÍCONES DE TECNOLOGIA
+   ========================================================================= */
+
+/* Wrapper com rolagem horizontal para tabelas em telas estreitas */
 .table-scroll {
     overflow-x: auto;
     margin-top: 20px;
@@ -566,6 +616,7 @@ body {
     border-radius: 6px;
 }
 
+/* Tabela comparativa de métricas e resultados */
 .results-table {
     width: 100%;
     border-collapse: collapse;
@@ -573,12 +624,14 @@ body {
     min-width: 500px;
 }
 
+/* Células de cabeçalho e dados da tabela */
 .results-table th, .results-table td {
     padding: 14px 18px;
     text-align: left;
     border-bottom: 1px solid var(--border-dim);
 }
 
+/* Cabeçalho da tabela de resultados */
 .results-table th {
     background-color: rgba(26, 36, 51, 0.7);
     color: var(--accent-glow);
@@ -588,10 +641,12 @@ body {
     text-transform: uppercase;
 }
 
+/* Remove borda inferior da última linha */
 .results-table tr:last-child td {
     border-bottom: none;
 }
 
+/* Destaque para métricas de ganho/resultado na tabela */
 .results-table td strong {
     color: var(--accent-bright);
     background: rgba(0, 255, 127, 0.05);
@@ -600,9 +655,7 @@ body {
     border: 1px solid rgba(0, 255, 127, 0.1);
 }
 
-/* =========================================
-   Tecnologias Utilizadas (Ícones no Case)
-========================================= */
+/* Container dos ícones de stack tecnológica */
 .tech-icons {
     display: flex;
     flex-wrap: wrap;
@@ -610,6 +663,7 @@ body {
     margin-top: 20px;
 }
 
+/* Tamanho e transição dos ícones de tecnologia */
 .tech-icons i,
 .tech-icons svg {
     font-size: 42px; 
@@ -619,16 +673,21 @@ body {
     transition: transform 0.3s ease, filter 0.3s ease;
 }
 
+/* Escala suave ao passar o mouse sobre os ícones */
 .tech-icons i:hover,
 .tech-icons svg:hover {
     transform: scale(1.12);
 }
 
-/* Suporte de Contraste e Customizações */
+/* Ajustes de contraste para ícones específicos sobre fundo escuro */
 .tech-icons i.devicon-linux-plain.colored { color: #A8B2C1 !important; }
 .tech-icons i.devicon-github-original.colored { color: #F0E68C !important; }
 
-/* Responsividade Mobile Geral */
+/* =========================================================================
+   RESPONSIVIDADE (MOBILE)
+   ========================================================================= */
+
+/* Ajustes de espaçamento, tipografia e carrossel para telas até 768px */
 @media (max-width: 768px) {
     .container {
         margin: 20px auto;
@@ -648,7 +707,7 @@ body {
         font-size: 16px;
     }
     .carousel-view {
-        min-height: 420px; /* Garante que o conteúdo quebrado verticalmente caiba no mobile */
+        min-height: 420px;
     }
     .case-content {
         padding: 24px;
